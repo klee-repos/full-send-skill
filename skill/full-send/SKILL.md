@@ -2,7 +2,7 @@
 name: full-send
 license: MIT
 metadata:
-  version: 1.6.0
+  version: 1.7.0
 description: >-
   Run the full delivery pipeline end-to-end and autonomously, in order: ground-truth investigation
   (formal RCA from real data for bugs), a scratchpad plan, a built-in multi-lens PLAN REVIEW (scope
@@ -44,8 +44,9 @@ observed state through a deterministic verdict the LLM did not author.**
   not a
   judgement about undo: a push or merge to a shared remote, a release or deploy, a message or mail
   sent, a schema or data change on a shared store, a delete, and any spend on a metered resource.
-  Ask once, name the action, and go on when the user answers. For every other case, do the next
-  action now.
+  The ledger's `Ship` row (Step 0) authorizes each action it names: do those at Step 9 with no new
+  ask. For an outward action that the `Ship` row does not name, ask once, name the action, and go
+  on when the user answers. For every other case, do the next action now.
 - **Escalate rarely and only for genuine forks.** Use `AskUserQuestion` ONLY when a *scope or
   architecture* decision is genuinely the user's to make and you cannot resolve it from the request,
   the code, or the sessions — always with a recommended default. Judge by the *decision*, never by
@@ -148,7 +149,13 @@ directive. Fill these rows now, before Step 1, each one that applies. **`Workspa
 not, how the work reaches its destination, and how to get back to the start state, or the words
 `no undo path`. When nothing else covers the destination, make an undo path: copy the start state
   into `<run>/pre/` and record that. Name the disposable store or test account this run may operate,
-  or the word `none`. **`Hold`** — the phase after which you will stop for the user to look, or the words
+  or the word `none`. **`Ship`** — where the work goes when the proof is green: commit, push to which branch, deploy,
+turn the feature on. Take it from the user's words, then from the project's own ship recipe
+(`CLAUDE.md`, the README, the deploy scripts). When the user's words do not name it, ask one
+question now, before Step 1, and recommend the project's recipe. The user is present now; at the
+end of a long run the user is usually gone, and an ask at the end leaves the work unshipped. Write
+the answer verbatim. A real-money action or a delete needs the user's own words in this row.
+**`Hold`** — the phase after which you will stop for the user to look, or the words
 `run to the terminal proof`. Any user words that defer the next phase set a Hold: "stop after X",
 "let me look", "wait", "don't do Y yet", "check with me before Z". Write them verbatim.
 **`Capabilities`**, and the **`Cost ceiling`** row; add a **`Stop set`** row for an open-ended
@@ -361,8 +368,14 @@ record** (`references/agentic-e2e.md`), never a prose "all green."
   report. It carries gate A's open items: each `taste` decision, each `NOT in scope` item, and each
   `direction` change you could not ask.
 - **Scoped `git add`** of only this change's files (never `git add -A`) when concurrent WIP is
-  present; be transparent in the commit body about unavoidable shared-file bits. **Commit/push only
-  when the user asks.**
+  present; be transparent in the commit body about unavoidable shared-file bits. **Ship to the `Ship`
+  row with no new ask:** commit, push, deploy and turn the feature on, as the row names, then
+  observe the shipped result once. Stop short only where the row or a `Hold` says so. The row
+  authorizes the means too. "Turn it on" means set the flag or mode to on, and copy each key the
+  feature reads from the project's own secret store to the place it runs. A flag the run set to
+  off "for safety" is the run's choice, not the user's. When a ship step fails and the project's
+  own docs name the fix — a documented deploy credential, a service to start — apply the fix and
+  run the step again. Hand the user only a step that needs their own identity or hands.
 - Restart the correct always-on process if you touched the running system; **kill your own orphaned
   background jobs / locks.**
 - **Refresh the tracked work item** from the final diff, if one exists. Never remove a field a

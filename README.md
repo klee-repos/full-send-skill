@@ -6,7 +6,7 @@
 ▀   ▀▀▀ ▀▀▀ ▀▀▀     ▀▀  ▀▀▀ ▀  ▀ ▀▀ 
 ```
 
-<kbd><b>version</b> 1.6.0</kbd> [<kbd><b>license</b> MIT</kbd>](LICENSE) [<kbd><b>agent</b> Claude Code</kbd>](https://claude.com/claude-code)
+<kbd><b>version</b> 1.7.0</kbd> [<kbd><b>license</b> MIT</kbd>](LICENSE) [<kbd><b>agent</b> Claude Code</kbd>](https://claude.com/claude-code)
 
 </div>
 
@@ -50,7 +50,7 @@ RCA this bug then fix it with proof                         # a bug: the root ca
 validate with agentic tests like a real user                # the end-to-end proof
 ```
 
-The skill first restates your request as a phase contract and records each hard constraint in your words. It creates a run directory with a `LEDGER.md` before it starts an agent. Then it runs every phase. It asks you about a real fork of scope or architecture. It also asks before an action that other people can see, such as a push or a deploy.
+The skill first restates your request as a phase contract and records each hard constraint in your words. It creates a run directory with a `LEDGER.md` before it starts an agent. Then it runs every phase. At the start, it records where the work goes when the proof is green: commit, push, deploy, or turn the feature on. If your words do not say, it asks you one question then, while you are still there. At the end, it ships there with no second question. It also asks you about a real fork of scope or architecture, and before any other action that other people can see.
 
 ## What it does
 
