@@ -2,11 +2,12 @@
 name: full-send
 license: MIT
 metadata:
-  version: 1.5.0
+  version: 1.6.0
 description: >-
   Run the full delivery pipeline end-to-end and autonomously, in order: ground-truth investigation
   (formal RCA from real data for bugs), a scratchpad plan, a built-in multi-lens PLAN REVIEW (scope
-  and engineering always; design plus Mobbin research for UI work; DX for developer tools),
+  and engineering always; design for UI work, built from given designs or the design skill's
+  hand-off; DX for developer tools),
   ADVERSARIAL REVIEW
   (bespoke attack, then verify-default-REFUTED, then synthesize), direct implementation, then
   AGENTIC END-TO-END validation on the REAL app with real user clicks and deterministic verdicts,
@@ -33,8 +34,9 @@ observed state through a deterministic verdict the LLM did not author.**
 - **Proceed on sensible defaults, and keep the turn.** Do not stop to ask permission at each
   phase. Four stops break the pipeline: the run asks a question; the run announces the
   next action and stops; the run writes a phase report; the run yields while its own agents still
-  run. Only seven reasons make a yield legal: the pipeline reached its terminal proof; an
-  `AskUserQuestion` scope fork is open; a named external actor must act; the ledger names a Hold
+  run. Only eight reasons make a yield legal: the pipeline reached its terminal proof; an
+  `AskUserQuestion` scope fork is open; the Step 2 `design` skill waits for the user to pick an
+  option, or is absent when the change needs it; a named external actor must act; the ledger names a Hold
   that this phase reaches; a phase defines a bounded non-convergence stop and the run reached it —
   the Step 8 three-round stop-and-report is one; the ledger cost ceiling cannot cover a
   lens whose fire condition this change meets, or a subsystem the change touches; or the next action reaches outside this
@@ -173,24 +175,30 @@ Never author a plan from memory. Anchor it in verified reality.
 - **Promote only what you verified into the ledger's `Ground truth`.** Everything else stays in the
   agent's own file until it earns promotion.
 
-## Step 2 — Design lane (UI/design work only)
+## Step 2 — Design input (UI work only)
 
-Detect whether the change has a **UI/design surface**. If it does, this lane is **not optional**:
+This pipeline does not create designs. It builds from designs that already exist. Do no design
+research of your own, and do not invent a visual direction.
 
-- **Inspiration:** use the **Mobbin MCP** (`mcp__mobbin__search_screens` / `search_flows`) with 3–8
-  narrow queries for the *specific* pattern. Synthesize a named reference set and one concrete,
-  ownable direction.
-- **Write it down.** At Step 3, put the reference set, the direction, and the path of each image
-  the user gave into the plan's `## Design` section. Gate A's design reviewer starts with empty
-  context: it reads that section, and nothing you only hold in yours.
-- **Cross-check** against the project's design source of truth (a `design.md`, a token file, brand
-  refs). If code and a stale doc disagree, code wins.
-- **MCP may be deferred or absent.** Before first use: if the tool is in the deferred list,
-  `ToolSearch`-load it (`select:mcp__mobbin__search_screens,...`); if no `mcp__mobbin__*` tool
-  exists after that, take the fallback (the user's provided screenshots / the project design source).
-  A deferred/absent-tool error IS the not-connected branch — never a hard failure.
+Detect whether the change has a **UI surface**. If it does not, skip this step.
 
-Skip this lane entirely for pure backend/infra work.
+- **Collect the designs the user gave.** Examples: a Figma link, a mockup, a screenshot path, a
+  written spec. Read the project design source too: a `DESIGN.md`, a token file, brand references.
+  If code and a stale doc disagree, code wins.
+- **The given designs are a hard constraint.** Record each one in the ledger's `Constraints`, by
+  path or link. The build follows them. It does not redesign them.
+- **No design, and the change needs one?** You must run the `design` skill (`Skill` with
+  `design`). Use the hand-off it approves as the design input. The change needs a design when it
+  adds a screen, or a layout that no existing screen or component pattern covers. A change that
+  reuses existing patterns does not need one: follow the patterns the codebase already has.
+- **The `design` skill is interactive.** The user picks its options. Those picks are the user's
+  decisions, not housekeeping prompts: show them to the user, and do not answer them yourself.
+- **The `design` skill is required.** Do not replace it with your own design, and do not build a
+  UI that needs a design without one. If the `design` skill is absent, stop and tell the user to
+  install it.
+- **Write it down.** At Step 3, put the path or link of each design, and the design source, into
+  the plan's `## Design` section. Gate A's design reviewer starts with empty context: it reads that
+  section, and nothing you only hold in yours.
 
 ## Step 3 — Plan to the scratchpad (invariant)
 
@@ -397,7 +405,8 @@ it before done.
 ## Graceful degradation (this is a global skill — assume nothing)
 
 A named tool, MCP, or skill that is absent, deferred, or halting on interactivity is the **degraded
-branch, never a hard failure**: take the fallback stated at that step and keep going. These are not
+branch, never a hard failure**: take the fallback stated at that step and keep going. One
+exception: the `design` skill has no fallback when Step 2 needs it. These are not
 obvious from any single step:
 
 - **Never run the attackers serially in the foreground.**

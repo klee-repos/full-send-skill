@@ -6,7 +6,7 @@
 ▀   ▀▀▀ ▀▀▀ ▀▀▀     ▀▀  ▀▀▀ ▀  ▀ ▀▀ 
 ```
 
-<kbd><b>version</b> 1.5.0</kbd> [<kbd><b>license</b> MIT</kbd>](LICENSE) [<kbd><b>agent</b> Claude Code</kbd>](https://claude.com/claude-code)
+<kbd><b>version</b> 1.6.0</kbd> [<kbd><b>license</b> MIT</kbd>](LICENSE) [<kbd><b>agent</b> Claude Code</kbd>](https://claude.com/claude-code)
 
 </div>
 
@@ -69,7 +69,7 @@ The plan review needs no other skill. The run decides every finding by six fixed
 
 Every string the pipeline writes follows [ASD-STE100](https://www.asd-ste100.org/) Simplified Technical English. Exact terms stay verbatim: identifiers, file names, error strings and each observed value.
 
-For UI work, the skill uses the Mobbin MCP for design references when you connect it. Without it, the skill uses the screenshots you give it and the design source of the project.
+For UI work, the skill builds from the designs you give it and from the design source of the project. It does not create designs. If the change needs a design and you gave none, the skill must run the `design` skill, and you approve the design there.
 
 ## Docs
 

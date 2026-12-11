@@ -69,9 +69,9 @@ method for one reviewer.
 
 ## Before the checks
 
-Read the plan. Its `## Design` section holds what Step 2 wrote: the reference set, the direction,
-and the path of each image the user gave. If that section is empty, report a `blocker` finding and
-review with general design principles. Read the project design source the ledger names: a
+Read the plan. Its `## Design` section holds what Step 2 wrote: the path or link of each design,
+and the design source. Each design came from the user or from the `design` skill. If that section
+is empty, report a `blocker` finding and review with general design principles. Read the project design source the ledger names: a
 `DESIGN.md`, a token file, brand references. Find the UI patterns and components in the codebase
 that the plan must reuse. When the tree is a git repository, read the history of the touched
 screens for earlier design fixes, and say if an old issue is back. If the project keeps a list of deferred work, read it for design items
@@ -79,8 +79,10 @@ the plan touches.
 
 A missing design source is a finding. Go on with general design principles.
 
-The visual reference is the Step 2 direction, plus any mockup or screenshot the user gave. Open
-each such image and test it against the lists of D4.
+The visual reference is each design that Step 2 recorded. Open each one. The given designs are
+the source of truth: this lens checks that the plan carries them out completely, and it does not
+redesign them. A D4 blacklist hit or tell that a given design itself shows is not a finding. A
+plan that departs from a given design is a finding.
 
 Two evidence rules. An artifact the plan excludes on purpose is not a missing requirement: rate
 the same check with the evidence the plan permits, and open the exclusion again only when it causes
@@ -118,8 +120,8 @@ states and the icon states where they exist.
 breaks.
 
 **D4 — Generic design.** Does the plan describe a specific, intended UI, or only common patterns?
-The direction must be ownable, and grounded in the Step 2 reference set and the project design
-source.
+The plan must follow the Step 2 designs and the project design source. Apply the checks below
+only where the plan decides something that the designs leave open.
 
 First classify each surface by what the visitor wants there, not by the product type:
 

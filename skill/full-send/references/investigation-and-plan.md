@@ -82,7 +82,7 @@ Write `<NAME>-PLAN.md` into the run directory created in Step 0 (scratchpad → 
 ## Fixes
 ### F1 — <title>   (files touched, exact change, why)
 ### F2 — <title>
-## Design                 (UI work only: the Step 2 reference set and direction; then gate A's design lens)
+## Design                 (UI work only: the Step 2 designs and design source; then gate A's design lens)
 ## Developer experience   (developer-facing work only: gate A's DX lens fills it)
 ## Failure modes          (each failure, tested, handled, what the user sees; critical gaps flagged)
 ## Test-coverage tree
@@ -103,5 +103,5 @@ The tier tags are a default vocabulary — **use the tiers this project actually
 Everything above `## Review record` is the **plan body**. Gate A's reviewers and Step 6 read the
 plan body only, so a requirement must stand in the body. Gate A fills the sections it owns and
 writes its analysis below the line (`plan-review.md`). Leave a section empty until its lens runs,
-with one exception: at Step 3, write the Step 2 reference set, the direction, and the path of each
-image the user gave into `## Design`. The design reviewer has no other way to read them.
+with one exception: at Step 3, write the path or link of each Step 2 design, and the design source,
+into `## Design`. The design reviewer has no other way to read them.

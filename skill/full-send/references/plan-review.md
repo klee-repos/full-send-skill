@@ -497,7 +497,7 @@ the steps in order. A pass with a step open is an open pass, even when its revie
 6. **Repair any gap**, then do step 5 again. Any later edit to the plan body also returns you to
    step 5.
 7. **Run the two surface tests again** on the plan body. A lens that fires now, and did not
-   before, runs next. For the design lens, do Step 2 first and write its direction into
+   before, runs next. For the design lens, do Step 2 first and write its designs into
    `## Design`. The eng lens runs, or runs again, after it. Write the new result to the review
    record.
 8. **Write one pass line for each lens of the pass** to `## Review record`, and say it in your
